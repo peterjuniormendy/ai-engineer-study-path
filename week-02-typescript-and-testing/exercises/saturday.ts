@@ -21,3 +21,5 @@
 // console.log(properties);
 
 // NOTE: This solution is run in typeScript-practise/hello-world/src/index.ts file because typeScript was already set up on the folder Also i create a properties.json file in the properties-statistics project because my initails attempt was reading the data.ts file which when i try to parse throws an error.
+
+// When the file path is wrong, the error log is shown and then thrown error is shown too at the terminal.
