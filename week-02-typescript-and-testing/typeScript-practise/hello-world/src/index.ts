@@ -319,3 +319,22 @@ function liveDangerously(x?: number | null) {
 liveDangerously(10); // 10
 // liveDangerously(null); // runtime error: Cannot read properties of null (reading 'toFixed')
 // liveDangerously(); // runtime error: Cannot read properties of undefined (reading 'toFixed')
+
+import { readFile } from "fs/promises";
+
+const getProperties = async () => {
+  try {
+    const data = await readFile(
+      "/home/mighty/Documents/web/property-statistics-app/property-statistics/src/properties.json",
+      "utf-8",
+    );
+    const properties = JSON.parse(data);
+    return properties;
+  } catch (error) {
+    console.error("Failed to read properties", error);
+    throw error;
+  }
+};
+const properties = await getProperties();
+console.log("number of properties", properties);
+console.log(properties);

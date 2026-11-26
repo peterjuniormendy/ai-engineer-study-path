@@ -61,4 +61,4 @@ NOTE: const variables are hoisted, meaning JavaScript knows the name exists, but
 
 ## What was hard
 
--
+- NOTE: never comment out a failing test to get a green run. Either the test is wrong, so fix the test, or the code is wrong, so fix the code
