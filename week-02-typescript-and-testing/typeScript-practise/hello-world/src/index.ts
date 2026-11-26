@@ -321,14 +321,9 @@ liveDangerously(10); // 10
 // liveDangerously(); // runtime error: Cannot read properties of undefined (reading 'toFixed')
 
 import { readFile } from "fs/promises";
-import { join } from "node:path";
 
 const getProperties = async () => {
-  const rootPath = process.cwd().slice(0, 23);
-  const filePath = join(
-    rootPath,
-    "web/property-statistics-app/property-statistics/src/properties.json",
-  );
+  const filePath = new URL("./properties.json", import.meta.url);
 
   try {
     const data = await readFile(filePath, "utf-8");
