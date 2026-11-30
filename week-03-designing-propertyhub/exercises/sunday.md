@@ -15,9 +15,7 @@ Acceptance Criteria
 # complete structural and previous sale prices history
 
 1. A property detail shows all previous sale prices.
-2. A property detail show all the previous geological or structural defects and fixes.
-3. A property detail shows all renovations done on the property.
-4. A property detail shows if the property is newly built.
+2. A property detail shows if the property is newly built.
 
 # Clear interior and exterior images
 
@@ -32,12 +30,16 @@ Acceptance Criteria
 
 # Property images uploads.
 
-1. Seller is allowed to upload images of the property.
+1. Only property owner or lister is allowed to upload images of the property.
 2. The file type of the images is png, jpeg or webP.
 3. Minimum file size per image is 50 KB and maximum file size per image 5 MB.
 4. Maximum images per perperty is 20.
-5. Seller marks sold properties as sold.
-6. Sold properties removed from listings after 7 days sale.
+
+# Property sold criteria
+
+1. Seller marks sold properties as sold.
+2. Sold properties are marked with sold badge, with the enquiry button disabled.
+3. Sold properties removed from listings after 7 days sale.
 
 In scope: "is newly built" (a simple yes/no the seller sets).
 Out of scope for now: sale history, defects and renovations
