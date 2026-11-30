@@ -4,7 +4,7 @@
 
 _Your answer here._
 
-1. As a buyer, I want to view properties with their complete structural and previous sale prices history. So that i can make clear decisions.
+1. As a buyer, I want to view properties with their complete structural detail. So that i can make clear decisions.
 2. As a buyer, I want to see a clear interior and exterior images/view of a property to make sure it aligns with my needs.
 3. As a buyer, I want to see the fixed cost or asking price of a property to make sure it's within my budget.
 4. As a seller, I want to be able to upload images of my property, so that buyers can see it.
