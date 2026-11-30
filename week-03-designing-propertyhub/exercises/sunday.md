@@ -12,10 +12,9 @@ _Your answer here._
 
 Acceptance Criteria
 
-# complete structural and previous sale prices history
+# complete structural detail
 
-1. A property detail shows all previous sale prices.
-2. A property detail shows if the property is newly built.
+1. A property detail shows if the property is newly built.
 
 # Clear interior and exterior images
 
