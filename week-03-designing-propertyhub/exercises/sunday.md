@@ -32,5 +32,12 @@ Acceptance Criteria
 
 # Property images uploads.
 
-1. Seller upload images of the property.
-2. Sold properties marked as sold.
+1. Seller is allowed to upload images of the property.
+2. The file type of the images is png, jpeg or webP.
+3. Minimum file size per image is 50 KB and maximum file size per image 5 MB.
+4. Maximum images per perperty is 20.
+5. Seller marks sold properties as sold.
+6. Sold properties removed from listings after 7 days sale.
+
+In scope: "is newly built" (a simple yes/no the seller sets).
+Out of scope for now: sale history, defects and renovations
