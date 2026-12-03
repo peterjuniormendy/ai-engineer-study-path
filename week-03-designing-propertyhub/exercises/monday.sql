@@ -35,3 +35,21 @@ WHERE year NOT BETWEEN 2000 AND 2010;
 Find the first 5 Pixar movies and their release year
 SELECT * FROM movies
 LIMIT 5;
+
+LESSON 3
+
+Find all the Toy Story movies
+SELECT * FROM movies
+WHERE title LIKE '%toy%'
+
+Find all the movies directed by John Lasseter
+SELECT * FROM movies
+WHERE director = 'John Lasseter';
+
+Find all the movies (and director) not directed by John Lasseter
+SELECT * FROM movies
+WHERE director != 'John Lasseter';
+
+Find all the WALL-* movies
+SELECT * FROM movies
+WHERE title LIKE 'WALL-_';
