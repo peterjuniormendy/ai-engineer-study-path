@@ -53,3 +53,8 @@ WHERE director != 'John Lasseter';
 --  Find all the WALL-* movies
 SELECT * FROM movies
 WHERE title LIKE 'WALL-_';
+
+
+-- NOTE: 
+-- No ORDER BY means no guaranteed order. You'll meet ORDER BY in lesson 4 today.
+-- PostgreSQL's LIKE is case-sensitive. Use ILIKE there.
