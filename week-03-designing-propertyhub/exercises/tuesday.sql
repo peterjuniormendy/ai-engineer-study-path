@@ -87,8 +87,9 @@ ORDER BY rating DESC;
 -- Find the list of all buildings that have employees 
 
 SELECT DISTINCT building_name FROM buildings
-LEFT JOIN employees
-ON buildings.building_name = employees.building;
+INNER JOIN employees
+ON buildings.building_name = employees.building
+WHERE buildings.building_name = employees.building;
 
 -- Find the list of all buildings and their capacity
 
