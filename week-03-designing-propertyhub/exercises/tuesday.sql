@@ -21,7 +21,7 @@ SELECT * FROM movies
 ORDER BY title ASC
 LIMIT 5
 
-List the next five Pixar movies sorted alphabetically
+-- List the next five Pixar movies sorted alphabetically
 
 SELECT * FROM movies
 ORDER BY title ASC
@@ -59,3 +59,25 @@ SELECT city, population FROM north_american_cities
 WHERE country = 'United States'
 ORDER BY population DESC
 LIMIT 2 OFFSET 2
+
+-- Exercise 6
+
+-- Find the domestic and international sales for each movie
+
+SELECT title, domestic_sales, international_sales FROM movies
+INNER JOIN boxoffice
+ON id = movie_id
+
+-- Show the sales numbers for each movie that did better internationally rather than domestically
+
+SELECT title, domestic_sales, international_sales FROM movies
+INNER JOIN boxoffice
+ON id = movie_id
+WHERE international_sales > domestic_sales 
+
+-- List all the movies by their ratings in descending order
+
+SELECT title, domestic_sales, international_sales FROM movies
+INNER JOIN boxoffice
+ON id = movie_id
+ORDER BY rating DESC 
