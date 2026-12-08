@@ -81,3 +81,22 @@ SELECT title, domestic_sales, international_sales FROM movies
 INNER JOIN boxoffice
 ON id = movie_id
 ORDER BY rating DESC 
+
+-- Exercise 7
+
+-- Find the list of all buildings that have employees 
+
+SELECT DISTINCT building_name FROM buildings
+LEFT JOIN employees
+ON building_name = building
+WHERE building_name = building
+
+-- Find the list of all buildings and their capacity
+
+SELECT * FROM buildings
+
+-- List all buildings and the distinct employee roles in each building (including empty buildings)
+
+SELECT DISTINCT building_name, role FROM buildings
+LEFT JOIN employees
+ON building_name = building
