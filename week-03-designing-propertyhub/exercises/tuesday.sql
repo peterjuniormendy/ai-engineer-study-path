@@ -7,38 +7,38 @@
 -- List all directors of Pixar movies(alphabetically), without duplicates
 
 SELECT DISTINCT director FROM movies
-ORDER BY director ASC
+ORDER BY director ASC;
 
 -- List the last four Pixar movies released (ordered from most recent to least)
 
 SELECT * FROM movies
 ORDER BY year DESC
-LIMIT 4
+LIMIT 4;
 
 -- List the first five Pixar movies sorted alphabetically
 
 SELECT * FROM movies
 ORDER BY title ASC
-LIMIT 5
+LIMIT 5;
 
 -- List the next five Pixar movies sorted alphabetically
 
 SELECT * FROM movies
 ORDER BY title ASC
-LIMIT 5 OFFSET 5
+LIMIT 5 OFFSET 5;
 
 -- Exercise 5
 
 -- List all the Canadian cities and their populations
 
 SELECT * FROM north_american_cities
-WHERE country = "Canada"
+WHERE country = 'Canada';
 
 -- Order all the cities in the United States by their latitude from north to south
 
 SELECT * FROM north_american_cities
-WHERE country = "United States"
-ORDER BY latitude DESC
+WHERE country = 'United States'
+ORDER BY latitude DESC;
 
 -- List all the cities west of Chicago, ordered from west to east
 
@@ -51,14 +51,14 @@ ORDER BY longitude ASC;
 SELECT city FROM north_american_cities
 WHERE country = 'Mexico'
 ORDER BY population DESC
-LIMIT 2
+LIMIT 2;
 
 -- List the third and fourth largest cities (by population) in the United States and their population
 
 SELECT city, population FROM north_american_cities
 WHERE country = 'United States'
 ORDER BY population DESC
-LIMIT 2 OFFSET 2
+LIMIT 2 OFFSET 2;
 
 -- Exercise 6
 
@@ -66,21 +66,21 @@ LIMIT 2 OFFSET 2
 
 SELECT title, domestic_sales, international_sales FROM movies
 INNER JOIN boxoffice
-ON id = movie_id
+ON movies.id = boxoffice.movie_id;
 
 -- Show the sales numbers for each movie that did better internationally rather than domestically
 
 SELECT title, domestic_sales, international_sales FROM movies
 INNER JOIN boxoffice
-ON id = movie_id
-WHERE international_sales > domestic_sales 
+ON movies.id = boxoffice.movie_id
+WHERE boxoffice.international_sales > boxoffice.domestic_sales;
 
 -- List all the movies by their ratings in descending order
 
-SELECT title, domestic_sales, international_sales FROM movies
+SELECT title, domestic_sales, international_sales, rating FROM movies
 INNER JOIN boxoffice
-ON id = movie_id
-ORDER BY rating DESC 
+ON movies.id = boxoffice.movie_id
+ORDER BY rating DESC;
 
 -- Exercise 7
 
@@ -88,15 +88,31 @@ ORDER BY rating DESC
 
 SELECT DISTINCT building_name FROM buildings
 LEFT JOIN employees
-ON building_name = building
-WHERE building_name = building
+ON buildings.building_name = employees.building;
 
 -- Find the list of all buildings and their capacity
 
-SELECT * FROM buildings
+SELECT * FROM buildings;
 
 -- List all buildings and the distinct employee roles in each building (including empty buildings)
 
 SELECT DISTINCT building_name, role FROM buildings
 LEFT JOIN employees
-ON building_name = building
+ON buildings.building_name = employees.building;
+
+-- NOTE
+-- 1. Double quotes mean something different in PostgreSQL.
+
+-- sql
+-- WHERE country = "Canada"   -- you
+-- WHERE country = 'Canada'   -- correct
+
+-- SQLite is forgiving, and treats "Canada" as text if no column has that name. In PostgreSQL, double quotes always mean a column or table name, so you'd get column "Canada" does not exist. The rule: single quotes for text values, always. You switch between both in this file, so pick single and stick with it.
+
+-- 2. Qualify column names in joins.
+
+-- sql
+-- ON id = movie_id                     -- works here by luck
+-- ON movies.id = boxoffice.movie_id    -- says exactly which table
+
+-- It works on SQLBolt because only movies has an id. In PropertyHub, every table will have an id: properties.id, users.id, enquiries.id. A bare id in a join would be ambiguous and fail. Get used to writing table.column in joins now.
