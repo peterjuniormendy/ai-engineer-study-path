@@ -117,3 +117,16 @@ ON buildings.building_name = employees.building;
 -- ON movies.id = boxoffice.movie_id    -- says exactly which table
 
 -- It works on SQLBolt because only movies has an id. In PropertyHub, every table will have an id: properties.id, users.id, enquiries.id. A bare id in a join would be ambiguous and fail. Get used to writing table.column in joins now.
+
+-- Exercise 8
+
+-- Find the name and role of all employees who have not been assigned to a building 
+SELECT name, role FROM employees
+WHERE building IS NULL;
+
+-- Find the names of the buildings that hold no employees
+SELECT DISTINCT building_name
+FROM buildings 
+  LEFT JOIN employees
+    ON building_name = building
+WHERE building IS NULL;
