@@ -6,9 +6,9 @@
 
 POST /signup
 POST /signin
-PATCH /update-password/:user_id
-POST /reset-password/:user_email
-DELETE /delete-user/:user_id
+PATCH /users/:user_id/password
+POST /reset-password
+DELETE /users/:user_id
 
 # SELLER
 
@@ -16,15 +16,10 @@ POST /properties
 PATCH /properties/:property_id
 DELETE /properties/:property_id
 POST /properties/:property_id/images
-DELETE /properties/:property_id/images
+DELETE /properties/:property_id/images - FOR ALL IMAGES
 DELETE /properties/:property_id/images/:image_id
-PATCH /properties/:property_id/status
-GET /favourites
-GET /favourites/property_id
-
-# OWNER
-
-PATCH /properties/:property_id/status
+PATCH /properties/:property_id/status - OWNER ONLY
+GET /properties/:property_id/enquiries
 
 # BUYER
 
@@ -33,8 +28,8 @@ GET /properties/:property_id
 POST /favourites/:property_id
 DELETE /favourites/:property_id
 GET /favourites
-GET /favourites/property_id
-POST /enquiry/:property_id
+GET /favourites/:property_id
+POST /properties/:property_id/enquiries
 
 # FEATURES
 
