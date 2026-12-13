@@ -25,10 +25,10 @@ GET /properties/:property_id/enquiries - OWNER ONLY
 
 GET /properties - ANYONE
 GET /properties/:property_id - ANYONE
-POST users/:user_id/favourites/:property_id - BUYERS
-DELETE users/:user_id/favourites/:property_id - OWNER ONLY
-GET users/:user_id/favourites - OWNER ONLY
-GET users/:user_id/favourites/:property_id - OWNER ONLY
+POST /users/:user_id/favourites/:property_id - BUYERS + OWNER
+DELETE /users/:user_id/favourites/:property_id - OWNER ONLY
+GET /users/:user_id/favourites - OWNER ONLY
+GET /users/:user_id/favourites/:property_id - OWNER ONLY
 POST /properties/:property_id/enquiries - BUYERS
 
 # FEATURES
@@ -44,3 +44,7 @@ Rate Limiting
 # LATER
 
 User chat panel + AI chatbot with user chat history
+
+# NOTE
+
+When someone enters an email that isn't registered, reply "If that email exists, we've sent a link"
