@@ -4,32 +4,32 @@
 
 # SYSTEM GENERALS
 
-POST /signup - BUYERS | SELLERS/OWNER | ADMIN
-POST /signin - BUYERS | SELLERS/OWNER | ADMIN
-PATCH /users/:user_id/password - BUYERS | SELLERS/OWNER | ADMIN
-POST /reset-password - BUYERS | SELLERS/OWNER | ADMIN
-DELETE /users/:user_id - BUYERS | SELLERS/OWNER | ADMIN
+POST /signup - ANYONE
+POST /signin - OWNER
+PATCH /users/:user_id/password - OWNER
+POST /reset-password - OWNER
+DELETE /users/:user_id - OWNER
 
 # SELLER
 
-POST /properties - SELLERS/OWNER ONLY
-PATCH /properties/:property_id - SELLERS/OWNER ONLY
-DELETE /properties/:property_id - SELLERS/OWNER ONLY
-POST /properties/:property_id/images - SELLERS/OWNER ONLY
-DELETE /properties/:property_id/images - SELLERS/OWNER ONLY - FOR ALL IMAGES
-DELETE /properties/:property_id/images/:image_id - SELLERS/OWNER ONLY
-PATCH /properties/:property_id/status - SELLERS/OWNER ONLY
-GET /properties/:property_id/enquiries - SELLERS/OWNER ONLY
+POST /properties - SELLERS
+PATCH /properties/:property_id - OWNER ONLY
+DELETE /properties/:property_id - OWNER ONLY
+POST /properties/:property_id/images - SELLER
+DELETE /properties/:property_id/images - OWNER ONLY - FOR ALL IMAGES
+DELETE /properties/:property_id/images/:image_id - OWNER ONLY
+PATCH /properties/:property_id/status - OWNER ONLY
+GET /properties/:property_id/enquiries - OWNER ONLY
 
 # BUYER
 
-GET /properties - BUYERS | SELLERS/OWNER
-GET /properties/:property_id - BUYERS | SELLERS/OWNER
-POST /favourites/:property_id - BUYER ONLY
-DELETE /favourites/:property_id - BUYER ONLY
-GET /favourites - BUYER ONLY
-GET /favourites/:property_id - BUYER ONLY
-POST /properties/:property_id/enquiries - BUYER ONLY
+GET /properties - ANYONE
+GET /properties/:property_id - ANYONE
+POST /favourites/:property_id - OWNER ONLY
+DELETE /favourites/:property_id - OWNER ONLY
+GET /favourites - OWNER ONLY
+GET /favourites/:property_id - OWNER ONLY
+POST /properties/:property_id/enquiries - BUYERS
 
 # FEATURES
 
