@@ -1,32 +1,40 @@
 # Week 3 · Wednesday
 
-> List the endpoints you thin needs (method + path).
+> List the endpoints you think needs (method + path).
 
 # SYSTEM GENERALS
 
 POST /signup
 POST /signin
-PATCH /update-password/user_id
-POST /reset-password/user_id
-DELETE /delete-user/user_id
+PATCH /update-password/:user_id
+POST /reset-password/:user_email
+DELETE /delete-user/:user_id
 
 # SELLER
 
-POST /propertyhub/create-property
-PATCH /update-property/:property_id
-DELETE /delete-property/:property_id
-POST /property/:property_id/images
-DELETE /property/:property_id/images
-PATCH /property/:property_id/status
+POST /properties
+PATCH /properties/:property_id
+DELETE /properties/:property_id
+POST /properties/:property_id/images
+DELETE /properties/:property_id/images
+DELETE /properties/:property_id/images/:image_id
+PATCH /properties/:property_id/status
+GET /favourites
+GET /favourites/property_id
+
+# OWNER
+
+PATCH /properties/:property_id/status
 
 # BUYER
 
 GET /properties
-GET /property/:property_id
+GET /properties/:property_id
 POST /favourites/:property_id
 DELETE /favourites/:property_id
 GET /favourites
-POST /enqiry/:property_id
+GET /favourites/property_id
+POST /enquiry/:property_id
 
 # FEATURES
 
