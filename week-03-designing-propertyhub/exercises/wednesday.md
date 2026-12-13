@@ -5,9 +5,9 @@
 # SYSTEM GENERALS
 
 POST /signup - ANYONE
-POST /signin - BUYERS | SELLERS | ADMIN
+POST /signin - ANYONE
 PATCH /users/:user_id/password - OWNER
-POST /reset-password - BUYERS | SELLERS | ADMIN
+POST /reset-password - ANYONE
 DELETE /users/:user_id - OWNER | ADMIN
 
 # SELLER
@@ -25,10 +25,10 @@ GET /properties/:property_id/enquiries - OWNER ONLY
 
 GET /properties - ANYONE
 GET /properties/:property_id - ANYONE
-POST /favourites/:property_id - BUYERS
-DELETE /favourites/:property_id - OWNER ONLY
-GET /favourites/:user_id - OWNER ONLY
-GET /favourites/:property_id/:user_id - OWNER ONLY
+POST users/:user_id/favourites/:property_id - BUYERS
+DELETE users/:user_id/favourites/:property_id - OWNER ONLY
+GET users/:user_id/favourites - OWNER ONLY
+GET users/:user_id/favourites/:property_id - OWNER ONLY
 POST /properties/:property_id/enquiries - BUYERS
 
 # FEATURES
