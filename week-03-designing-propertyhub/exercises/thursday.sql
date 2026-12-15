@@ -2,6 +2,7 @@
 -- Task: SQLBolt up to lesson 18. Copy your answers here.
 -- Write your solution below, run it, then commit and push.
 
+-- A short note on NULLs
 
 -- Exercise 8
 
@@ -18,6 +19,7 @@ FROM buildings
     ON building_name = building
 WHERE building IS NULL;
 
+-- Queries with expressions
 
 -- Exercise 9
 
@@ -41,6 +43,7 @@ SELECT title
 FROM movies
 WHERE year % 2 = 0;
 
+-- Queries with aggregates (PT 1)
 
 -- Exercise 10
 
@@ -62,7 +65,7 @@ SELECT building, SUM(years_employed) AS employees_years
 FROM employees
 GROUP BY building;
 
--- Queries with aggregates
+-- Queries with aggregates (PT 2)
 
 -- Exercise 11
 
@@ -83,3 +86,21 @@ SELECT role, SUM(years_employed) as total_number_of_engineers_employment FROM em
 WHERE years_employed IS NOT ''
 GROUP BY role
 HAVING role = 'Engineer';
+
+-- Order of execution of a Query
+
+-- Exercise 12
+
+-- Find the number of movies each director has
+
+SELECT director, COUNT(id) as Num_movies_directed
+FROM movies
+GROUP BY director;
+
+-- Find the total domestic and international sales that can be attributed to each director
+
+SELECT director, SUM(domestic_sales + international_sales) as Cumulative_sales_from_all_movies
+FROM movies
+    INNER JOIN boxoffice
+        ON movies.id = boxoffice.movie_id
+GROUP BY director;
