@@ -2,9 +2,9 @@
 -- Task: SQLBolt up to lesson 18. Copy your answers here.
 -- Write your solution below, run it, then commit and push.
 
--- A short note on NULLs
-
 -- Exercise 8
+
+-- A short note on NULLs
 
 -- Find the name and role of all employees who have not been assigned to a building 
 
@@ -19,9 +19,9 @@ FROM buildings
     ON building_name = building
 WHERE building IS NULL;
 
--- Queries with expressions
-
 -- Exercise 9
+
+-- Queries with expressions
 
 -- List all movies and their combined sales in millions of dollars
 
@@ -43,9 +43,9 @@ SELECT title
 FROM movies
 WHERE year % 2 = 0;
 
--- Queries with aggregates (PT 1)
-
 -- Exercise 10
+
+-- Queries with aggregates (PT 1)
 
 -- Find the longest time that an employee has been at the studio
 
@@ -65,9 +65,9 @@ SELECT building, SUM(years_employed) AS employees_years
 FROM employees
 GROUP BY building;
 
--- Queries with aggregates (PT 2)
-
 -- Exercise 11
+
+-- Queries with aggregates (PT 2)
 
 -- Find the number of Artists in the studio (without a HAVING clause)
 
@@ -87,9 +87,9 @@ WHERE years_employed IS NOT ''
 GROUP BY role
 HAVING role = 'Engineer';
 
--- Order of execution of a Query
-
 -- Exercise 12
+
+-- Order of execution of a Query
 
 -- Find the number of movies each director has
 
@@ -105,9 +105,9 @@ FROM movies
         ON movies.id = boxoffice.movie_id
 GROUP BY director;
 
--- Inserting rows
-
 -- Exercise 13
+
+-- Inserting rows
 
 -- Add the studio's new production, Toy Story 4 to the list of movies (you can use any director)
 
@@ -120,3 +120,25 @@ Toy Story 4 has been released to critical acclaim! It had a rating of 8.7, and m
 INSERT INTO boxoffice
 (Movie_id, Rating, Domestic_sales, International_sales)
 VALUES(15,8.7, 340000000, 270000000);
+
+-- Exercise 14
+
+-- Updating rows
+
+-- The director for A Bug's Life is incorrect, it was actually directed by John Lasseter
+
+UPDATE movies
+SET Director = "John Lasseter"
+WHERE Title = "A Bug's Life";
+
+-- The year that Toy Story 2 was released is incorrect, it was actually released in 1999
+
+UPDATE movies
+SET year = 1999
+WHERE Title = "Toy Story 2";
+
+-- Both the title and director for Toy Story 8 is incorrect! The title should be "Toy Story 3" and it was directed by Lee Unkrich
+
+UPDATE movies
+SET title = "Toy Story 3", director = "Lee Unkrich"
+WHERE Title = "Toy Story 8";
