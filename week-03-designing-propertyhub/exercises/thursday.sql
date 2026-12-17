@@ -111,7 +111,7 @@ GROUP BY director;
 
 INSERT INTO movies
 (Title, Director, Year, Length_minutes)
-VALUES("Toy Story 4","John Lasseter", 2000, 86);
+VALUES('Toy Story 4','John Lasseter', 2000, 86);
 
 -- Toy Story 4 has been released to critical acclaim! It had a rating of 8.7, and made 340 million domestically and 270 million internationally. Add the record to the BoxOffice table.
 
@@ -183,7 +183,7 @@ ADD "Aspect_ratio" FLOAT;
 -- Add another column named Language with a TEXT data type to store the language that the movie was released in. Ensure that the default for this language is English.
 
 ALTER TABLE movies
-ADD "Language" TEXT DEFAULT "English";
+ADD "Language" TEXT DEFAULT 'English';
 
 -- Exercise 18
 
