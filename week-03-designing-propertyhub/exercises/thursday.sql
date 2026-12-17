@@ -49,7 +49,7 @@ WHERE year % 2 = 0;
 
 -- Find the longest time that an employee has been at the studio
 
-SELECT role, MAX(years_employed) AS longest_years_employed 
+SELECT MAX(years_employed) AS longest_years_employed 
 FROM employees;
 
 
@@ -76,14 +76,12 @@ WHERE role = 'Artist';
 
 -- Find the number of Employees of each role in the studio
 
-SELECT role, COUNT(role) as number_of_employees FROM employees
-WHERE role IS NOT ''
+SELECT role, COUNT(*) as number_of_employees FROM employees
 GROUP BY role;
 
 -- Find the total number of years employed by all Engineers
 
 SELECT role, SUM(years_employed) as total_number_of_engineers_employment FROM employees
-WHERE years_employed IS NOT ''
 GROUP BY role
 HAVING role = 'Engineer';
 
