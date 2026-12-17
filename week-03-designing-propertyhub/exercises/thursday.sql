@@ -82,8 +82,8 @@ GROUP BY role;
 -- Find the total number of years employed by all Engineers
 
 SELECT role, SUM(years_employed) as total_number_of_engineers_employment FROM employees
-GROUP BY role
-HAVING role = 'Engineer';
+WHERE role = 'Engineer'
+GROUP BY role;
 
 -- Exercise 12
 
