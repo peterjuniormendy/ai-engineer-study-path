@@ -17,19 +17,60 @@ Acceptance criteria:
 
 # Seller
 
+- All seller actions require sign-in, and only on properties the seller owns
+
+## Story: add a property
+
 As a seller I want add a property, so that buyers can view and buy it.
 
 Acceptance criteria:
 
-- a seller can only signup for an account as a seller.
-- a seller must signin into his/her account to sell a property
-- a seller can only add a valid property into his/her account and must be signin.
-- a seller can only update a property in his/her account and must be signin.
-- a seller can only delete a property in his/her account and must be sign in.
-- a seller can only upload a maximum of 20 property images into his/her added property in their account and must be signin.
-- a seller can only delete a property image/s in his/her account and must be signin.
-- a seller can only get an anquiry of a property in his/her account on property that is not yet sold.
-- a seller can only change a property status in his/her account and must be signin.
+- a seller can only add a valid property.
+
+## Story: update a property
+
+As a seller I want to update property with the correct or resent information, so that buyers can get the correct information to make a decision.
+
+Acceptance criteria:
+
+- a seller can only update a listed property they own.
+
+## Story: delete a property
+
+As a seller I want to delete property that am no more in control of, so that buyers can also see what they can buy.
+
+Acceptance criteria:
+
+- a seller can only delete a listed property they own.
+
+## Story: update property status
+
+As a seller i want to change the property status of sold properties so that buyers can know it's already sold.
+
+Acceptance criteria:
+
+- Seller marks sold properties as sold.
+- Sold properties are marked with sold badge, with the enquiry button disabled.
+- Sold properties removed from listings after 7 days sale.
+
+## Story: upload a property images
+
+As a seller i want to uoload images of properties i am listing so that buyer can see how to property looks
+
+Acceptance criteria:
+
+- Only property owner or lister is allowed to upload images of the property.
+- The file type of the images is png, jpeg or webP.
+- Minimum file size per image is 50 KB and maximum file size per image 5 MB.
+- Maximum images per perperty is 20.
+
+## Story: get property enquiry
+
+As a seller i want to get enquiries from buyers about the properties i listed.
+
+Acceptance criteria:
+
+- Only property owner or lister can get enquiry on that property.
 
 # Buyer
 
@@ -37,21 +78,21 @@ As a buyer, I want to view properties with their complete detail. So that i can 
 
 Acceptance criteria:
 
-- a buyer can only view a valid property that is not sold.
-- a buyer can search or filter properties.
+- a buyer can only view a valid property meaning valid id and bedrooms and that is not sold.
+- a buyer can search or filter properties by location, price and bedrooms
 - a buyer can only send an enquiry on a property if he/she is signin to their account.
-- a buyer can only get notifications on property he/she send enquiry about and must be signin to their account.
+- a buyer can only get notifications on property he/she send enquiry about when the seller replies to the enquiry. The buyer must be signin to their account.
 
 # Out of scope
 
 - only a buyer can add favourites properties and must signin into their account.
 - only a buyer can delete favourites properties and must signin into their account.
-  only a buyer can get favourites properties must signin into their account.
+- only a buyer can get favourites properties must signin into their account.
 
-- only an active/valid user account can be deactivated by either the admin or the owner.
+- only an active/valid user account can be deactivated by either the admin or the owner if they want to pause their activity on the app or do not meet the app requirments or violate the app rules.
 - caching because dataset is small at launch; revisit when listings exceed ~100
 - Pagination because dataset is small at launch; revisit when listings exceed ~100
-- rate: because number of users are small at launch; revisit when users exceed ~50
+- rate limiting: because number of users are small at launch; revisit when users exceed ~50
 
 # Nice to have later
 
