@@ -26,6 +26,9 @@ As a seller I want add a property, so that buyers can view and buy it.
 Acceptance criteria:
 
 - a seller can only add a valid property.
+- Negative bedrooms are invalid
+- A provided bedroom count must be a valid number.
+- For price calculations, include only properties with a valid, non-negative numeric price.
 
 ## Story: update a property
 
@@ -72,24 +75,58 @@ Acceptance criteria:
 
 - Only property owner or lister can get enquiry on that property.
 
+## Stroy: reply to enquiries
+
+As a seller, I want to reply to enquiries from my property.
+
+Acceptance criteria:
+
+- a seller can reply to enquiries on their property.
+- the property must not be already sold.
+
 # Buyer
 
 As a buyer, I want to view properties with their complete detail. So that i can buy it.
 
 Acceptance criteria:
 
-- a buyer can only view a valid property meaning valid id and bedrooms and that is not sold.
+- a buyer can only view a property that is not sold.
+
+## Story: search properties
+
+As a buyer, I want to search properties.
+
+Acceptance criteria:
+
 - a buyer can search or filter properties by location, price and bedrooms
-- a buyer can only send an enquiry on a property if he/she is signin to their account.
-- a buyer can only get notifications on property he/she send enquiry about when the seller replies to the enquiry. The buyer must be signin to their account.
+- a buyer get no properties if the search criteria is not avialable.
+
+## Stroy: send enquiry
+
+As a buyer, I want to send an enquiry for the property i want.
+
+Acceptance criteria:
+
+- a buyer can only send an enquiry on a property
+- the buyer must be signin to their account.
+
+## Stroy: get notification-
+
+As a buyer, I want to get notifications on the properties i enquier about.
+
+Acceptance criteria:
+
+- a buyer can only get notifications on property he/she send enquiry about when the seller replies to the enquiry.
+- The buyer must be signin to their account.
 
 # Out of scope
 
-- only a buyer can add favourites properties and must signin into their account.
+- only a buyer can add favourites properties and must signin into their account because the dataset will be small at lunch. Revisit when listed properties exceeds ~100.
 - only a buyer can delete favourites properties and must signin into their account.
 - only a buyer can get favourites properties must signin into their account.
 
-- only an active/valid user account can be deactivated by either the admin or the owner if they want to pause their activity on the app or do not meet the app requirments or violate the app rules.
+- only an active/valid user account can be deactivated by either the admin or the owner if they want to pause their activity on the app or do not meet the app requirments or violate the app rules. It is not in the mvp because at lunch the user count will be small. Revisit when user count exceeds ~1000.
+
 - caching because dataset is small at launch; revisit when listings exceed ~100
 - Pagination because dataset is small at launch; revisit when listings exceed ~100
 - rate limiting: because number of users are small at launch; revisit when users exceed ~50
@@ -99,3 +136,7 @@ Acceptance criteria:
 - user chat panel because it does not affect the underline function of the app although it will streamline the sales processes between sellers and buyers. Both buyers and sellers must be signin to their accounts.
 - AI chatbot because it does not affect the underline function of the app although it will help buyers make informed decisions. Both buyers and sellers must be signin to their accounts.
 - user chat history because it does not affect the underline function of the app however allows users to have their previous chat history for reference. User must be signin to their account.
+
+# NOTE
+
+When a property is deleted, the images and enquiries will be deleted but the buyer who send the enquiry will be notified that the property has been delete or is no more avialable.
