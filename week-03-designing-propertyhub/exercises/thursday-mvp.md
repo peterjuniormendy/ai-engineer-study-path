@@ -28,7 +28,7 @@ Acceptance criteria:
 - a seller can only add a valid property.
 - Negative bedrooms are invalid
 - A provided bedroom count must be a valid number.
-- Property price is not required.
+- Property price is not required. If price is given, it must be a non-negative number.
 
 ## Story: update a property
 
@@ -85,6 +85,8 @@ Acceptance criteria:
 - the property must not be already sold.
 
 # Buyer
+
+## Story: view properties
 
 As a buyer, I want to view properties with their complete detail. So that i can buy it.
 
