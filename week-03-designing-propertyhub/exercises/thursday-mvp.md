@@ -110,7 +110,7 @@ Acceptance criteria:
 - a buyer can only send an enquiry on a property
 - the buyer must be signin to their account.
 
-## Stroy: get notification-
+## Stroy: get notification
 
 As a buyer, I want to get notifications on the properties i enquier about.
 
