@@ -28,7 +28,7 @@ Acceptance criteria:
 - a seller can only add a valid property.
 - Negative bedrooms are invalid
 - A provided bedroom count must be a valid number.
-- For price calculations, include only properties with a valid, non-negative numeric price.
+- Property price is not required.
 
 ## Story: update a property
 
@@ -75,7 +75,7 @@ Acceptance criteria:
 
 - Only property owner or lister can get enquiry on that property.
 
-## Stroy: reply to enquiries
+## Story: reply to enquiries
 
 As a seller, I want to reply to enquiries from my property.
 
@@ -90,7 +90,8 @@ As a buyer, I want to view properties with their complete detail. So that i can 
 
 Acceptance criteria:
 
-- a buyer can only view a property that is not sold.
+- a buyer can view a property.
+- sold properties will be marked with a badge for 7 days before being removed.
 
 ## Story: search properties
 
@@ -101,7 +102,7 @@ Acceptance criteria:
 - a buyer can search or filter properties by location, price and bedrooms
 - a buyer get no properties if the search criteria is not avialable.
 
-## Stroy: send enquiry
+## Story: send enquiry
 
 As a buyer, I want to send an enquiry for the property i want.
 
@@ -110,7 +111,7 @@ Acceptance criteria:
 - a buyer can only send an enquiry on a property
 - the buyer must be signin to their account.
 
-## Stroy: get notification
+## Story: get notification
 
 As a buyer, I want to get notifications on the properties i enquier about.
 
@@ -121,7 +122,7 @@ Acceptance criteria:
 
 # Out of scope
 
-- only a buyer can add favourites properties and must signin into their account because the dataset will be small at lunch. Revisit when listed properties exceeds ~100.
+- only a buyer can add favourites properties and must signin into their account. Favourites is not in mvp because it's not needed for the core loop.
 - only a buyer can delete favourites properties and must signin into their account.
 - only a buyer can get favourites properties must signin into their account.
 

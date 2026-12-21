@@ -20,7 +20,7 @@ DELETE /properties/:property_id/images - OWNER ONLY - FOR ALL IMAGES
 DELETE /properties/:property_id/images/:image_id - OWNER ONLY
 PATCH /properties/:property_id/status - OWNER ONLY
 GET /properties/:property_id/enquiries - OWNER ONLY
-POST /properties/:property_id/enquiries/enquiry_id/reply - OWNER ONLY
+POST /properties/:property_id/enquiries/:enquiry_id/replies - OWNER ONLY
 
 # BUYER
 
