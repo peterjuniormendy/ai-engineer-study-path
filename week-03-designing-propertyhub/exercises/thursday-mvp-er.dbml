@@ -72,11 +72,13 @@ Table replies {
 Ref: properties.user_id > users.user_id
 Ref: property_images.property_id > properties.property_id [delete: cascade]
 Ref: notifications.user_id > users.user_id
-Ref: notifications.property_id > properties.property_id
+Ref: notifications.property_id > properties.property_id [delete: set null]
 Ref: enquiries.property_id > properties.property_id [delete: cascade]
 Ref: enquiries.user_id > users.user_id
 Ref: replies.user_id > users.user_id
-Ref: replies.enquiry_id > enquiries.enquiry_id
+Ref: replies.enquiry_id > enquiries.enquiry_id [delete: cascade]
+
+// When a user is deleted depending on the role of the user example buyer and seller, everything owned by the user is deleted.
 
 
 
