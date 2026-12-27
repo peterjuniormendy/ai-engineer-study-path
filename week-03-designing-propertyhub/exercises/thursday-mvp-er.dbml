@@ -3,6 +3,12 @@ enum Status {
   active
 }
 
+enum Role {
+  admin
+  buyer
+  seller
+}
+
 Table properties {
   property_id integer [primary key]
   name varchar
@@ -12,7 +18,6 @@ Table properties {
   bathrooms integer
   type varchar
   status Status
-  images varchar
   is_new_build bool
   user_id integer [ not null]
   sold_at timestamp
@@ -29,12 +34,12 @@ Table property_images {
 Table users {
   user_id integer [primary key]
   username varchar
-  email varchar [unique]
-  password hashed
+  email varchar [unique, not null]
+  hashed_password text [not null]
   first_name varchar
   last_name varchar
   phone_number varchar
-  role varchar
+  role Role
   created_at timestamp
   updated_at timestamp
 }
@@ -60,21 +65,103 @@ Table replies {
   reply_text text
   enquiry_id integer [not null]
   user_id integer [not null]
-  property_id integer
   created_at timestamp
 }
 
 
-Ref: properties.user_id - users.user_id
-Ref: property_images.property_id > properties.property_id
+Ref: properties.user_id > users.user_id
+Ref: property_images.property_id > properties.property_id [delete: cascade]
 Ref: notifications.user_id > users.user_id
 Ref: notifications.property_id > properties.property_id
-Ref: enquiries.property_id > properties.property_id
+Ref: enquiries.property_id > properties.property_id [delete: cascade]
 Ref: enquiries.user_id > users.user_id
 Ref: replies.user_id > users.user_id
 Ref: replies.enquiry_id > enquiries.enquiry_id
-Ref: replies.property_id > properties.property_id
-// ref: search "dbdiagram ref settings delete cascade"
+
+
+
+
+
+enum Status {
+  sold
+  active
+}
+
+enum Role {
+  admin
+  buyer
+  seller
+}
+
+Table properties {
+  property_id integer [primary key]
+  name varchar
+  location varchar
+  price integer
+  bedrooms integer [not null]
+  bathrooms integer
+  type varchar
+  status Status
+  is_new_build bool
+  user_id integer [ not null]
+  sold_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table property_images {
+  image_id integer [primary key]
+  image_url varchar
+  property_id integer [not null]
+}
+
+Table users {
+  user_id integer [primary key]
+  username varchar
+  email varchar [unique, not null]
+  hashed_password text [not null]
+  first_name varchar
+  last_name varchar
+  phone_number varchar
+  role Role
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table enquiries {
+  enquiry_id integer [primary key]
+  enquiry_text text
+  user_id integer [not null]
+  property_id integer [not null]
+  created_at timestamp
+}
+
+Table notifications {
+  notification_id integer [primary key]
+  notification_text text
+  user_id integer [not null]
+  property_id integer
+  created_at timestamp
+}
+
+Table replies {
+  reply_id integer [primary key]
+  reply_text text
+  enquiry_id integer [not null]
+  user_id integer [not null]
+  created_at timestamp
+}
+
+
+Ref: properties.user_id > users.user_id
+Ref: property_images.property_id > properties.property_id [delete: cascade]
+Ref: notifications.user_id > users.user_id
+Ref: notifications.property_id > properties.property_id
+Ref: enquiries.property_id > properties.property_id [delete: cascade]
+Ref: enquiries.user_id > users.user_id
+Ref: replies.user_id > users.user_id
+Ref: replies.enquiry_id > enquiries.enquiry_id
+
 
 
 
