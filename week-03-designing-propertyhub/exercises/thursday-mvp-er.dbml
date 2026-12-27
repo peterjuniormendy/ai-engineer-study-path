@@ -78,7 +78,7 @@ Ref: enquiries.user_id > users.user_id
 Ref: replies.user_id > users.user_id
 Ref: replies.enquiry_id > enquiries.enquiry_id [delete: cascade]
 
-// When a user is deleted depending on the role of the user example buyer and seller, everything owned by the user is deleted.
+// When a user is deleted depending on the role of the user example buyer and seller, everything owned by the user is kept with the delete_at colume populated with the timestamp of the delete action.
 
 
 
