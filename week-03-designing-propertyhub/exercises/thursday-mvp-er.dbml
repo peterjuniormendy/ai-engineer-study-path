@@ -1,3 +1,7 @@
+enum Status {
+  sold
+  active
+}
 
 Table properties {
   property_id integer [primary key]
@@ -7,18 +11,27 @@ Table properties {
   bedrooms integer [not null]
   bathrooms integer
   type varchar
-  status varchar
+  status Status
   images varchar
+  is_new_build bool
   user_id integer [ not null]
+  sold_at timestamp
   created_at timestamp
   updated_at timestamp
 }
 
+Table property_images {
+  image_id integer [primary key]
+  image_url varchar
+  property_id integer [not null]
+}
+
 Table users {
-  id integer [primary key]
+  user_id integer [primary key]
   username varchar
-  password encry
-  frist_name varchar
+  email varchar [unique]
+  password hashed
+  first_name varchar
   last_name varchar
   phone_number varchar
   role varchar
@@ -30,7 +43,7 @@ Table enquiries {
   enquiry_id integer [primary key]
   enquiry_text text
   user_id integer [not null]
-  property_id integer
+  property_id integer [not null]
   created_at timestamp
 }
 
@@ -42,10 +55,27 @@ Table notifications {
   created_at timestamp
 }
 
+Table replies {
+  reply_id integer [primary key]
+  reply_text text
+  enquiry_id integer [not null]
+  user_id integer [not null]
+  property_id integer
+  created_at timestamp
+}
 
-Ref: users.id ?> properties.property_id // many-to-one
-Ref: users.id ?> notifications.notification_id // many-to-one
-Ref: properties.property_id <? enquiries.enquiry_id
+
+Ref: properties.user_id - users.user_id
+Ref: property_images.property_id > properties.property_id
+Ref: notifications.user_id > users.user_id
+Ref: notifications.property_id > properties.property_id
+Ref: enquiries.property_id > properties.property_id
+Ref: enquiries.user_id > users.user_id
+Ref: replies.user_id > users.user_id
+Ref: replies.enquiry_id > enquiries.enquiry_id
+Ref: replies.property_id > properties.property_id
+// ref: search "dbdiagram ref settings delete cascade"
+
 
 
 
