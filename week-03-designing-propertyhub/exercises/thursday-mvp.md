@@ -58,7 +58,7 @@ Acceptance criteria:
 
 ## Story: upload a property images
 
-As a seller i want to uoload images of properties i am listing so that buyer can see how to property looks
+As a seller i want to uoload images of properties i am listing so that buyer can see how the property looks
 
 Acceptance criteria:
 

@@ -1,0 +1,51 @@
+
+Table properties {
+  property_id integer [primary key]
+  name varchar
+  location varchar
+  price integer
+  bedrooms integer [not null]
+  bathrooms integer
+  type varchar
+  status varchar
+  images varchar
+  user_id integer [ not null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table users {
+  id integer [primary key]
+  username varchar
+  password encry
+  frist_name varchar
+  last_name varchar
+  phone_number varchar
+  role varchar
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table enquiries {
+  enquiry_id integer [primary key]
+  enquiry_text text
+  user_id integer [not null]
+  property_id integer
+  created_at timestamp
+}
+
+Table notifications {
+  notification_id integer [primary key]
+  notification_text text
+  user_id integer [not null]
+  property_id integer
+  created_at timestamp
+}
+
+
+Ref: users.id ?> properties.property_id // many-to-one
+Ref: users.id ?> notifications.notification_id // many-to-one
+Ref: properties.property_id <? enquiries.enquiry_id
+
+
+
