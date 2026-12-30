@@ -10,7 +10,7 @@ Accept: application/json
 
 <!-- Success -->
 
-200 Successful
+200 OK
 Content-Type: application/json
 {
 "success": true,
@@ -65,6 +65,7 @@ Content-Type: application/json
 
 <!-- User not authenticated -->
 
+401 Unauthorized
 {
 "success": false,
 "message": "Authentication is required to submit this enquiry."
@@ -73,3 +74,34 @@ Content-Type: application/json
 <!-- 3. Mark property as sold -->
 
 PATCH propertyHub.com/api/properties/:property_id
+Content-Type: application/json
+Authorization: Bearer <access_token>
+Accept: application/json
+
+{
+"status": "sold"
+}
+
+<!-- Success -->
+
+200 OK
+Content-Type: application/json
+
+{
+"success": true,
+"message": "Property successfully marked as sold.",
+"data": {
+"id": 102,
+"name": "Modern 3-Bedroom House",
+"status": "sold",
+"updatedAt": "2026-12-30"
+}
+}
+
+<!-- User is not the property owner -->
+
+403 Forbidden
+{
+"success": false,
+"message": "You are not authorised to mark this property as sold. Only the property owner can perform this action."
+}
