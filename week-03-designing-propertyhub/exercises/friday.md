@@ -4,7 +4,7 @@
 
 <!-- 1. Get properties -->
 
-GET propertyHub.com/api/properties
+GET propertyHub.com/api/properties?location=Manchester&maxPrice=200000
 Content-Type: application/json
 Accept: application/json
 
@@ -24,8 +24,19 @@ Content-Type: application/json
 "bathrooms": 4,
 "type": "Semi-detached",
 "is_new_build": true,
-"status: "active",
+"status: "active"
 }]
+}
+
+<!-- Empty search result -->
+
+200 OK
+Content-Type: application/json
+
+{
+"success": true,
+"message": "No properties found matching your search criteria.",
+"data": []
 }
 
 <!-- Request -->
