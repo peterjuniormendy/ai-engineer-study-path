@@ -16,8 +16,15 @@ Content-Type: application/json
 "success": true,
 "message": "Your properties request is successful.",
 "data": [{
-protery 1
-},[property 2],...]
+id: 3,
+name: "running house",
+location: "birmingham",
+price: 300000,
+bedrooms: 4,
+bathrooms: 4,
+type: "Semi-detached",
+area: 250
+}]
 }
 
 <!-- Error -->
@@ -27,20 +34,18 @@ Content-Type: application/json
 {
 "success": false,
 "message": "Properties not found.",
+"data":[]
 }
 
 <!-- 2. send property enquiry -->
 
-POST propertyHub.com/api/properties/:property_id/enquiries/:enquiry_id
+POST propertyHub.com/api/properties/:property_id/enquiries
 Content-Type: application/json
 Authorization: Bearer <access_token>
 Accept: application/json
 
 {
-"name": "John Doe",
-"email": "john@example.com",
-"phone": "+447700900123",
-"message": "Hello, I am interested in this property. Is it still available, and can I arrange a viewing?",
+"message": "Hello, I am interested in this property. Is it still available, and can I arrange a viewing?"
 }
 
 <!-- Success -->
@@ -53,13 +58,9 @@ Content-Type: application/json
 "message": "Your property enquiry has been submitted successfully.",
 "data": {
 "id": 01,
-"propertyId": 102,
-"name": "John Doe",
-"email": "john@example.com",
-"phone": "+447700900123",
+"property_id": 102,
 "message": "Hello, I am interested in this property. Is it still available, and can I arrange a viewing?",
-"status": "pending",
-"createdAt": "2026-12-30"
+"createdAt": "2026-12-30T17:43:00.000Z"
 }
 }
 
@@ -71,9 +72,19 @@ Content-Type: application/json
 "message": "Authentication is required to submit this enquiry."
 }
 
+<!-- Property already sold -->
+
+409 Conflict
+Content-Type: application/json
+{
+"success": false,
+"message": "This property has already been sold and is no longer accepting enquiries.",
+"data": null
+}
+
 <!-- 3. Mark property as sold -->
 
-PATCH propertyHub.com/api/properties/:property_id
+PATCH propertyHub.com/api/properties/:property_id/status
 Content-Type: application/json
 Authorization: Bearer <access_token>
 Accept: application/json
@@ -94,7 +105,8 @@ Content-Type: application/json
 "id": 102,
 "name": "Modern 3-Bedroom House",
 "status": "sold",
-"updatedAt": "2026-12-30"
+"updatedAt": "2026-12-30T17:43:00.000Z",
+"soldAt": "2026-12-30T17:43:00.000Z"
 }
 }
 
@@ -104,4 +116,14 @@ Content-Type: application/json
 {
 "success": false,
 "message": "You are not authorised to mark this property as sold. Only the property owner can perform this action."
+}
+
+<!-- User is not authenticated -->
+
+401 Unauthorized
+Content-Type: application/json
+
+{
+"success": false,
+"message": "Authentication is required to mark this property as sold."
 }
