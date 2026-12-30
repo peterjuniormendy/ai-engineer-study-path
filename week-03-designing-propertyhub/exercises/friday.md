@@ -4,7 +4,7 @@
 
 <!-- 1. Get properties -->
 
-GET propertyHub.com/api/properties?location=Manchester&maxPrice=200000
+GET propertyHub.com/api/properties?location=Birmingham&max_price=300000
 Content-Type: application/json
 Accept: application/json
 
@@ -24,7 +24,7 @@ Content-Type: application/json
 "bathrooms": 4,
 "type": "Semi-detached",
 "is_new_build": true,
-"status: "active"
+"status": "active"
 }]
 }
 
