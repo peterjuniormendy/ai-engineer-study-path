@@ -16,16 +16,23 @@ Content-Type: application/json
 "success": true,
 "message": "Your properties request is successful.",
 "data": [{
-id: 3,
-name: "running house",
-location: "birmingham",
-price: 300000,
-bedrooms: 4,
-bathrooms: 4,
-type: "Semi-detached",
-area: 250
+"id": 3,
+"name": "running house",
+"location": "birmingham",
+"price": 300000,
+"bedrooms": 4,
+"bathrooms": 4,
+"type": "Semi-detached",
+"is_new_build": true,
+"status: "active",
 }]
 }
+
+<!-- Request -->
+
+GET /api/properties/:property_id
+Content-Type: application/json
+Accept: application/json
 
 <!-- Error -->
 
@@ -33,8 +40,8 @@ area: 250
 Content-Type: application/json
 {
 "success": false,
-"message": "Properties not found.",
-"data":[]
+"message": "Property not found.",
+"data": null
 }
 
 <!-- 2. send property enquiry -->
@@ -57,10 +64,10 @@ Content-Type: application/json
 "success": true,
 "message": "Your property enquiry has been submitted successfully.",
 "data": {
-"id": 01,
+"id": 1,
 "property_id": 102,
 "message": "Hello, I am interested in this property. Is it still available, and can I arrange a viewing?",
-"createdAt": "2026-12-30T17:43:00.000Z"
+"created_at": "2026-12-30T17:43:00.000Z"
 }
 }
 
@@ -105,8 +112,8 @@ Content-Type: application/json
 "id": 102,
 "name": "Modern 3-Bedroom House",
 "status": "sold",
-"updatedAt": "2026-12-30T17:43:00.000Z",
-"soldAt": "2026-12-30T17:43:00.000Z"
+"updated_at": "2026-12-30T17:43:00.000Z",
+"sold_at": "2026-12-30T17:43:00.000Z"
 }
 }
 
