@@ -67,3 +67,33 @@
 | ----------------------------------------------- | ------------------ | ---------------------------- | ------------------------------------------------------------------------------ |
 | seller can reply to enquiries on their property | Integration        | Action requires HTTP request | POST /properties/:property_id/enquiries/:enquiry_id/replies:property_id/status |
 | Property must not be sold                       | Unit               | Data in answer out           | GET /properties/:property_id                                                   |
+
+## Story: view properties
+
+| Criterion                                                             | Unit / Integration | Why                          | Endpoint                     |
+| --------------------------------------------------------------------- | ------------------ | ---------------------------- | ---------------------------- |
+| Buyer view a property                                                 | Integration        | Action requires HTTP request | GET /properties              |
+| Sold properties marked with sold badge for 7 days after which removed | Unit               | Data in answer out           | GET /properties/:property_id |
+
+## Story: search properties
+
+| Criterion                                                         | Unit / Integration | Why                          | Endpoint        |
+| ----------------------------------------------------------------- | ------------------ | ---------------------------- | --------------- |
+| Buyer search or filter properties by location, price and bedrooms | Integration        | Action requires HTTP request | GET /properties |
+| Buyer get no properties if the search criteria is not avialable   | Integration        | Action requires HTTP request | GET /properties |
+
+## Story: send enquiry
+
+| Criterion                                    | Unit / Integration | Why                          | Endpoint                                |
+| -------------------------------------------- | ------------------ | ---------------------------- | --------------------------------------- |
+| Buyer can only send an enquiry on a property | Integration        | Action requires HTTP request | POST /properties/:property_id/enquiries |
+| Buyer must be signin to their account        | Integration        | Action requires HTTP request | POST /signin                            |
+
+## Story: get notification
+
+## Story: send enquiry
+
+| Criterion                                                    | Unit / Integration | Why                          | Endpoint                                                   |
+| ------------------------------------------------------------ | ------------------ | ---------------------------- | ---------------------------------------------------------- |
+| Buyer can only get notified on a property they enquiry about | Integration        | Action requires HTTP request | GET /properties/:property_id/enquiries/:enquiry_id/replies |
+| Buyer must be signin to their account                        | Integration        | Action requires HTTP request | POST /signin                                               |
