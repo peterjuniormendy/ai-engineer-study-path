@@ -11,12 +11,12 @@
 
 ## Story: signin
 
-| Criterion                           | Unit / Integration | Why                                         | Endpoint                 |
-| ----------------------------------- | ------------------ | ------------------------------------------- | ------------------------ |
-| User signin with email and password | Integration        | Action requires database access             | POST /signin             |
-| Change signed in user password      | Integration        | Action requires signin and database action  | /users/:user_id/password |
-| Reset user password                 | Integration        | Action requires reset link to email address | /reset-password          |
-| Delete user account                 | Integration        | Action requires signin and database action  | /users/:user_id          |
+| Criterion                           | Unit / Integration | Why                                                           | Endpoint                 |
+| ----------------------------------- | ------------------ | ------------------------------------------------------------- | ------------------------ |
+| User signin with email and password | Integration        | Action requires database access                               | POST /signin             |
+| Change signed in user password      | Integration        | Action requires signin and database action                    | /users/:user_id/password |
+| Reset user password                 | Integration        | Action requires reset If that email exists, we've sent a link | /reset-password          |
+| Delete user account                 | Integration        | Action requires signin and database action                    | /users/:user_id          |
 
 ## Story: add a property
 
@@ -96,3 +96,7 @@
 | ------------------------------------------------------------ | ------------------ | ------------------------------------------ | ----------------------------------------------------------- |
 | Buyer can only get notified on a property they enquiry about | Integration        | Action requires signin and database access | GET /properties/:property_id/enquiries/:enquiry_id/replies  |
 | Buyer must be signin to their account                        | Integration        | Action requires signin                     | POST /properties/:property_id/enquiries/:enquiry_id/replies |
+
+# NOTE
+
+Signup, "valid email": checking that an email looks valid (has an @, a domain and so on) is data in, answer out. Only "is it already taken?" needs the database. That row is really Unit, and your new uniqueness row is the integration test.

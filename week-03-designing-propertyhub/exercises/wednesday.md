@@ -31,6 +31,7 @@ DELETE /users/:user_id/favourites/:property_id - OWNER ONLY
 GET /users/:user_id/favourites - OWNER ONLY
 GET /users/:user_id/favourites/:property_id - OWNER ONLY
 POST /properties/:property_id/enquiries - BUYERS
+GET /users/:user_id/notifications - OWNER ONLY
 
 # FEATURES
 
