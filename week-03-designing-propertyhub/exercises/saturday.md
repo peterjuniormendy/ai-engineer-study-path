@@ -2,4 +2,68 @@
 
 > Sort your user stories into "unit test" vs "integration test" and explain why.
 
-_Your answer here._
+## Story: signup
+
+| Criterion                                | Unit / Integration | Why                               | Endpoint     |
+| ---------------------------------------- | ------------------ | --------------------------------- | ------------ |
+| user create an account with valid email. | integration        | this action requires HTTP request | POST /signup |
+
+## Story: signin
+
+| Criterion                           | Unit / Integration | Why                                        | Endpoint                 |
+| ----------------------------------- | ------------------ | ------------------------------------------ | ------------------------ |
+| User signin with email and password | Integration        | Action requires HTTP request               | POST /signin             |
+| Change signed in user password      | Integration        | Action requires signin and database action | /users/:user_id/password |
+| Reset user password                 | Integration        | Action requires HTTP request               | /reset-password          |
+| Delete user account                 | Integration        | Action requires signin and database action | /users/:user_id          |
+
+## Story: add a property
+
+| Criterion                             | Unit / Integration | Why                                                                          | Endpoint         |
+| ------------------------------------- | ------------------ | ---------------------------------------------------------------------------- | ---------------- |
+| Seller add a valid property           | Unit & Integration | Action requires signin, but checking property validity is data in answer out | POST /properties |
+| Negative bedrooms are invalid         | Unit               | Data in answer out                                                           | POST /properties |
+| Bedroom count must be a valid number  | Unit               | Data in answer out                                                           | POST /properties |
+| Provided price must be a valid number | Unit               | Data in answer out                                                           | POST /properties |
+
+## Story: update property
+
+| Criterion                                  | Unit / Integration | Why                                                | Endpoint                       |
+| ------------------------------------------ | ------------------ | -------------------------------------------------- | ------------------------------ |
+| Seller can only update a property they own | integration        | action requires HTTP request and a database action | PATCH /properties/:property_id |
+
+## Story: delete property
+
+| Criterion                                  | Unit / Integration | Why                                                | Endpoint                        |
+| ------------------------------------------ | ------------------ | -------------------------------------------------- | ------------------------------- |
+| Seller can only delete a property they own | integration        | action requires HTTP request and a database action | DELETE /properties/:property_id |
+
+## Story: update property status
+
+| Criterion                                                   | Unit / Integration | Why                                 | Endpoint                              |
+| ----------------------------------------------------------- | ------------------ | ----------------------------------- | ------------------------------------- |
+| Seller marks sold properties as sold                        | Integration        | Action requires signin and database | PATCH /properties/:property_id/status |
+| Sold properties marked with sold badge and enquiry disabled | Unit               | Data in answer out                  | GET /properties/:property_id          |
+| Sold properties removed after 7 days                        | Unit & Integration | Requires database action            | DELETE /properties/:property_id       |
+
+## Story: upload a property images
+
+| Criterion                                     | Unit / Integration | Why                                        | Endpoint                             |
+| --------------------------------------------- | ------------------ | ------------------------------------------ | ------------------------------------ |
+| Seller or owner can upload images             | Integration        | Action requires signin and database access | POST /properties/:property_id/images |
+| Images file type is png, jpeg or webP         | Unit               | Data in answer out                         | POST /properties/:property_id/images |
+| Minimum image size is 50KB and maximum is 5MB | Unit               | Data in answer out                         | POST /properties/:property_id/images |
+| Maximum images per perperty is 20             | Unit               | Data in answer out                         | POST /properties/:property_id/images |
+
+## Story: get property enquiry
+
+| Criterion                      | Unit / Integration | Why                          | Endpoint                               |
+| ------------------------------ | ------------------ | ---------------------------- | -------------------------------------- |
+| Seller get enquiry on property | integration        | action requires HTTP request | GET /properties/:property_id/enquiries |
+
+## Story: reply to enquiries
+
+| Criterion                                       | Unit / Integration | Why                          | Endpoint                                                                       |
+| ----------------------------------------------- | ------------------ | ---------------------------- | ------------------------------------------------------------------------------ |
+| seller can reply to enquiries on their property | Integration        | Action requires HTTP request | POST /properties/:property_id/enquiries/:enquiry_id/replies:property_id/status |
+| Property must not be sold                       | Unit               | Data in answer out           | GET /properties/:property_id                                                   |
