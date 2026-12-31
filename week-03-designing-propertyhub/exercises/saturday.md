@@ -8,6 +8,7 @@
 | ---------------------------------------- | ------------------ | --------------------------------------------------------- | ------------ |
 | user create an account with valid email. | integration        | this action requires database access                      | POST /signup |
 | Email must be unique.                    | integration        | this action requires database access for email uniqueness | POST /signup |
+| Email must be valid                      | Unit               | data in, answer out                                       | POST /signup |
 
 ## Story: signin
 
