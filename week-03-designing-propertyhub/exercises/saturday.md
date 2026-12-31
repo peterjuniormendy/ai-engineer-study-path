@@ -12,12 +12,13 @@
 
 ## Story: signin
 
-| Criterion                           | Unit / Integration | Why                                                           | Endpoint                 |
-| ----------------------------------- | ------------------ | ------------------------------------------------------------- | ------------------------ |
-| User signin with email and password | Integration        | Action requires database access                               | POST /signin             |
-| Change signed in user password      | Integration        | Action requires signin and database action                    | /users/:user_id/password |
-| Reset user password                 | Integration        | Action requires reset If that email exists, we've sent a link | /reset-password          |
-| Delete user account                 | Integration        | Action requires signin and database action                    | /users/:user_id          |
+| Criterion                           | Unit / Integration | Why                                        | Endpoint                 |
+| ----------------------------------- | ------------------ | ------------------------------------------ | ------------------------ |
+| User signin with email and password | Integration        | Action requires database access            | POST /signin             |
+| Change signed in user password      | Integration        | Action requires signin and database action | /users/:user_id/password |
+| Reset user password                 | Integration        | Action requires to send reset link         | /reset-password          |
+| Reset password                      | Integration        | Action requires to validate reset link     | /reset-password          |
+| Delete user account                 | Integration        | Action requires signin and database action | /users/:user_id          |
 
 ## Story: add a property
 
@@ -93,7 +94,7 @@
 
 ## Story: get notification
 
-| Criterion                                                    | Unit / Integration | Why                                        | Endpoint                                                    |
-| ------------------------------------------------------------ | ------------------ | ------------------------------------------ | ----------------------------------------------------------- |
-| Buyer can only get notified on a property they enquiry about | Integration        | Action requires signin and database access | GET /properties/:property_id/enquiries/:enquiry_id/replies  |
-| Buyer must be signin to their account                        | Integration        | Action requires signin                     | POST /properties/:property_id/enquiries/:enquiry_id/replies |
+| Criterion                                | Unit / Integration | Why                                        | Endpoint                          |
+| ---------------------------------------- | ------------------ | ------------------------------------------ | --------------------------------- |
+| Buyer get notified on a property enquiry | Integration        | Action requires signin and database access | GET /users/:user_id/notifications |
+| Buyer must be signin to their account    | Integration        | Action requires signin                     | GET /users/:user_id/notifications |
